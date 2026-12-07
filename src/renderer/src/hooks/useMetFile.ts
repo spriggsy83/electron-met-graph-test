@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { MonthlyClimatology } from '@shared/types'
 
 export type MetFileState =
@@ -26,6 +26,8 @@ export function useMetFile() {
       setBusy(false)
     }
   }, [])
+
+  useEffect(() => window.api.onOpenMetFileRequested(open), [open])
 
   return { state, busy, open }
 }

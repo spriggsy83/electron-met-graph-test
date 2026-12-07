@@ -3,7 +3,12 @@ import { IpcChannel, type MetApi } from '@shared/ipc'
 
 // Expose a narrow, typed API. Never expose ipcRenderer itself.
 const api: MetApi = {
-  openMetFile: () => ipcRenderer.invoke(IpcChannel.OpenMetFile)
+  openMetFile: () => ipcRenderer.invoke(IpcChannel.OpenMetFile),
+  onOpenMetFileRequested: (callback) => {
+    const listener = () => callback()
+    ipcRenderer.on(IpcChannel.OpenMetFileRequested, listener)
+    return () => ipcRenderer.removeListener(IpcChannel.OpenMetFileRequested, listener)
+  }
 }
 
 contextBridge.exposeInMainWorld('api', api)

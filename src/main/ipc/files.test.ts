@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { join } from 'node:path'
 import { IpcChannel } from '@shared/ipc'
 
 const mocks = vi.hoisted(() => ({
@@ -21,6 +22,7 @@ const DAILY_WEATHER = [
   'year day maxt mint rain',
   ...Array.from({ length: 365 }, (_, index) => `2001 ${index + 1} 30 10 1`),
 ].join('\n')
+const DAILY_WEATHER_PATH = join('weather', 'daily.met')
 
 type OpenMetFileHandler = (event: Electron.IpcMainInvokeEvent) => Promise<unknown>
 
@@ -54,7 +56,7 @@ describe('open .met file IPC handler', () => {
   it('reads and parses the selected file', async () => {
     mocks.showOpenDialog.mockResolvedValue({
       canceled: false,
-      filePaths: ['C:\\weather\\daily.met'],
+      filePaths: [DAILY_WEATHER_PATH],
     })
     mocks.readFile.mockResolvedValue(DAILY_WEATHER)
 
@@ -63,7 +65,7 @@ describe('open .met file IPC handler', () => {
     expect(mocks.showOpenDialog).toHaveBeenCalledWith(
       expect.objectContaining({ title: 'Open weather file' }),
     )
-    expect(mocks.readFile).toHaveBeenCalledWith('C:\\weather\\daily.met', 'utf8')
+    expect(mocks.readFile).toHaveBeenCalledWith(DAILY_WEATHER_PATH, 'utf8')
     expect(result).toMatchObject({
       status: 'ok',
       fileName: 'daily.met',

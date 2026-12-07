@@ -1,7 +1,7 @@
 {
   "name": "met-graph",
   "version": "0.1.0",
-  "description": "Demo Electron app that opens a .net file and draws a graph",
+  "description": "Demo Electron app that opens a .met file and draws a graph",
   "main": "./out/main/index.js",
   "author": "ASpriggs",
   "license": "UNLICENSED",

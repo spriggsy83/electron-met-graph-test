@@ -13,7 +13,7 @@ interface Props {
 }
 
 /** Monthly rainfall bars (left axis) with max/min temperature lines (right axis). */
-export function ClimateChart({ climatology: c }: Props) {
+export function ClimateChart({ climatology }: Props) {
   const data = useMemo<ChartData<'bar' | 'line', number[], string>>(
     () => ({
       labels: MONTHS,
@@ -21,38 +21,38 @@ export function ClimateChart({ climatology: c }: Props) {
         {
           type: 'bar',
           label: 'Rainfall (mm)',
-          data: c.rainMm,
+          data: climatology.rainMm,
           yAxisID: 'yRain',
           backgroundColor: COLORS.rain,
           categoryPercentage: 1,
           barPercentage: 0.8,
-          order: 2 // drawn first, so the lines sit on top
+          order: 2, // drawn first, so the lines sit on top
         },
         {
           type: 'line',
           label: 'Mean max temperature (°C)',
-          data: c.maxTempC,
+          data: climatology.maxTempC,
           yAxisID: 'yTemp',
           borderColor: COLORS.maxTemp,
           borderWidth: 2,
           tension: 0.4,
           pointRadius: 0,
-          order: 1
+          order: 1,
         },
         {
           type: 'line',
           label: 'Mean min temperature (°C)',
-          data: c.minTempC,
+          data: climatology.minTempC,
           yAxisID: 'yTemp',
           borderColor: COLORS.minTemp,
           borderWidth: 2,
           tension: 0.4,
           pointRadius: 0,
-          order: 1
-        }
-      ]
+          order: 1,
+        },
+      ],
     }),
-    [c]
+    [climatology],
   )
 
   const options = useMemo<ChartOptions<'bar' | 'line'>>(
@@ -62,15 +62,15 @@ export function ClimateChart({ climatology: c }: Props) {
       plugins: {
         title: {
           display: true,
-          text: `Long term average data for years : ${c.firstYear}- ${c.lastYear}`,
-          font: { size: 22, weight: 'normal' }
-        }
+          text: `Long term average data for years : ${climatology.firstYear}- ${climatology.lastYear}`,
+          font: { size: 22, weight: 'normal' },
+        },
       },
       scales: {
         x: {
           grid: { display: false },
           border: { color: '#000' },
-          title: { display: true, text: 'Month' }
+          title: { display: true, text: 'Month' },
         },
         yRain: {
           type: 'linear',
@@ -80,7 +80,7 @@ export function ClimateChart({ climatology: c }: Props) {
           grid: { display: false },
           border: { display: false },
           ticks: { stepSize: 20, callback: (v) => (Number(v) < 80 ? v : '') },
-          title: { display: true, text: 'Rainfall' }
+          title: { display: true, text: 'Rainfall' },
         },
         yTemp: {
           type: 'linear',
@@ -92,11 +92,11 @@ export function ClimateChart({ climatology: c }: Props) {
           afterBuildTicks: (axis) => {
             axis.ticks = [10, 20, 30].map((value) => ({ value }))
           },
-          title: { display: true, text: 'Temperature' }
-        }
-      }
+          title: { display: true, text: 'Temperature' },
+        },
+      },
     }),
-    [c.firstYear, c.lastYear]
+    [climatology.firstYear, climatology.lastYear],
   )
 
   return (
@@ -105,7 +105,7 @@ export function ClimateChart({ climatology: c }: Props) {
       data={data}
       options={options}
       role="img"
-      aria-label={`Monthly average rainfall and temperature, ${c.firstYear} to ${c.lastYear}`}
+      aria-label={`Monthly average rainfall and temperature, ${climatology.firstYear} to ${climatology.lastYear}`}
     />
   )
 }

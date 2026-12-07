@@ -5,7 +5,7 @@ const mocks = vi.hoisted(() => ({
   setApplicationMenu: vi.fn(),
   getFocusedWindow: vi.fn(),
   getAllWindows: vi.fn(),
-  quit: vi.fn()
+  quit: vi.fn(),
 }))
 
 vi.mock('electron', () => ({
@@ -14,13 +14,13 @@ vi.mock('electron', () => ({
       mocks.setApplicationMenu(template)
       return template
     },
-    setApplicationMenu: vi.fn()
+    setApplicationMenu: vi.fn(),
   },
   app: { quit: mocks.quit },
   BrowserWindow: {
     getFocusedWindow: mocks.getFocusedWindow,
-    getAllWindows: mocks.getAllWindows
-  }
+    getAllWindows: mocks.getAllWindows,
+  },
 }))
 
 import { installApplicationMenu } from './appMenus'

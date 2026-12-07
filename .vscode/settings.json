@@ -1,0 +1,26 @@
+{
+  "editor.formatOnSave": true,
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/coverage": true,
+    "**/out": true,
+    "**/dist": true
+  },
+  "[typescript][typescriptreact][javascript][javascriptreact][json][jsonc][css][markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  // --- TypeScript: use the project's version, not VS Code's bundled one ---
+  "js/ts.tsdk.path": "./node_modules/typescript/lib",
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "js/ts.preferences.importModuleSpecifier": "non-relative",
+  "workbench.editor.customLabels.enabled": true,
+  "workbench.editor.customLabels.patterns": {
+    "**/src/**/index.ts": "${dirname} (index)",
+    "**/src/**/index.tsx": "${dirname} (index)"
+  },
+  // --- Vitest extension ---
+  "vitest.rootConfig": "vitest.config.mts"
+}

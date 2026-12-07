@@ -6,18 +6,18 @@ const shared = resolve('src/shared')
 
 export default defineConfig({
   main: {
-    resolve: { alias: { '@shared': shared } }
+    resolve: { alias: { '@shared': shared } },
   },
   preload: {
-    resolve: { alias: { '@shared': shared } }
+    resolve: { alias: { '@shared': shared } },
   },
   renderer: {
     resolve: {
       alias: {
         '@renderer': resolve('src/renderer/src'),
-        '@shared': shared
-      }
+        '@shared': shared,
+      },
     },
-    plugins: [react()]
-  }
+    plugins: [react()],
+  },
 })

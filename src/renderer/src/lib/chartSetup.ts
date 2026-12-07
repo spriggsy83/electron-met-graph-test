@@ -8,7 +8,7 @@ import {
   LinearScale,
   PointElement,
   Title,
-  Tooltip
+  Tooltip,
 } from 'chart.js'
 
 // Register only the pieces we use so unused Chart.js code is tree-shaken out.
@@ -21,7 +21,7 @@ ChartJS.register(
   CategoryScale,
   LinearScale,
   Title,
-  Tooltip
+  Tooltip,
 )
 
 ChartJS.defaults.font.family = '"Segoe UI", system-ui, sans-serif'

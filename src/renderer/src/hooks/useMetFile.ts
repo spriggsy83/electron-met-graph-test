@@ -6,7 +6,7 @@ export type MetFileState =
   | { status: 'loaded'; fileName: string; climatology: MonthlyClimatology }
   | { status: 'error'; message: string }
 
-/** Asks the main process to show the Open dialog and load the chosen file. */
+/** Shares file-opening state and behavior between the toolbar and application menu. */
 export function useMetFile() {
   const [state, setState] = useState<MetFileState>({ status: 'empty' })
   const [busy, setBusy] = useState(false)
@@ -27,6 +27,7 @@ export function useMetFile() {
     }
   }, [])
 
+  // The menu sends a request to the renderer; use the same flow as the toolbar button.
   useEffect(() => window.api.onOpenMetFileRequested(open), [open])
 
   return { state, busy, open }

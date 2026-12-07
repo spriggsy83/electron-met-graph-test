@@ -18,7 +18,7 @@ if (squirrelStartup || !app.requestSingleInstanceLock()) {
   })
 
   void app.whenReady().then(() => {
-    installApplicationMenu();
+    installApplicationMenu()
     registerIpcHandlers()
     createMainWindow()
 

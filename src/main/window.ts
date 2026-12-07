@@ -13,8 +13,8 @@ export function createMainWindow(): BrowserWindow {
       // Security defaults, stated explicitly so nobody loosens them by accident.
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: true
-    }
+      sandbox: true,
+    },
   })
 
   win.once('ready-to-show', () => win.show())

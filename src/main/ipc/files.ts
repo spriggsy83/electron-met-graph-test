@@ -12,8 +12,8 @@ export function registerFileHandlers(): void {
       properties: ['openFile'],
       filters: [
         { name: 'MET weather files', extensions: ['met'] },
-        { name: 'All files', extensions: ['*'] }
-      ]
+        { name: 'All files', extensions: ['*'] },
+      ],
     }
     const { canceled, filePaths } = parent
       ? await dialog.showOpenDialog(parent, options)

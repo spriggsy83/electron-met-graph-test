@@ -5,7 +5,7 @@ const mocks = vi.hoisted(() => ({
   exposeInMainWorld: vi.fn(),
   invoke: vi.fn(),
   on: vi.fn(),
-  removeListener: vi.fn()
+  removeListener: vi.fn(),
 }))
 
 vi.mock('electron', () => ({
@@ -13,8 +13,8 @@ vi.mock('electron', () => ({
   ipcRenderer: {
     invoke: mocks.invoke,
     on: mocks.on,
-    removeListener: mocks.removeListener
-  }
+    removeListener: mocks.removeListener,
+  },
 }))
 
 import './index'

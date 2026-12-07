@@ -43,8 +43,10 @@ export function parseMet(text: string): MonthlyClimatology {
   }
 
   const columns = splitFields(lines[headerIndex]).map((name) => name.toLowerCase())
-  const col = Object.fromEntries(REQUIRED_COLUMNS.map((name) => [name, columns.indexOf(name)]))
-  const missing = REQUIRED_COLUMNS.filter((name) => col[name] === -1)
+  const columnIndex = Object.fromEntries(
+    REQUIRED_COLUMNS.map((name) => [name, columns.indexOf(name)]),
+  )
+  const missing = REQUIRED_COLUMNS.filter((name) => columnIndex[name] === -1)
   if (missing.length > 0) {
     throw new MetParseError(`Missing expected column(s): ${missing.join(', ')}`)
   }
@@ -61,19 +63,20 @@ export function parseMet(text: string): MonthlyClimatology {
     const fields = splitFields(line)
     if (fields.length < columns.length) continue
 
-    const year = Number(fields[col.year])
-    const dayOfYear = Number(fields[col.day])
-    const rain = Number(fields[col.rain])
-    const maxT = Number(fields[col.maxt])
-    const minT = Number(fields[col.mint])
-    if (![year, dayOfYear, rain, maxT, minT].every(Number.isFinite)) continue
+    const year = Number(fields[columnIndex.year])
+    const dayOfYear = Number(fields[columnIndex.day])
+    const rain = Number(fields[columnIndex.rain])
+    const maxTempC = Number(fields[columnIndex.maxt])
+    const minTempC = Number(fields[columnIndex.mint])
+    if (![year, dayOfYear, rain, maxTempC, minTempC].every(Number.isFinite)) continue
     if (dayOfYear < 1 || dayOfYear > 366) continue
 
+    // Date.UTC treats dayOfYear as a day offset from January 1 and avoids local-time shifts.
     const month = new Date(Date.UTC(year, 0, dayOfYear)).getUTCMonth()
     years.add(year)
     rainSum[month] += rain
-    maxSum[month] += maxT
-    minSum[month] += minT
+    maxSum[month] += maxTempC
+    minSum[month] += minTempC
     dayCount[month] += 1
   }
 
@@ -85,8 +88,9 @@ export function parseMet(text: string): MonthlyClimatology {
   return {
     firstYear: sortedYears[0],
     lastYear: sortedYears[sortedYears.length - 1],
+    // Rain is a monthly total averaged over years; temperatures are means over valid days.
     rainMm: rainSum.map((total) => total / sortedYears.length),
-    maxTempC: maxSum.map((sum, m) => sum / dayCount[m]),
-    minTempC: minSum.map((sum, m) => sum / dayCount[m])
+    maxTempC: maxSum.map((sum, month) => sum / dayCount[month]),
+    minTempC: minSum.map((sum, month) => sum / dayCount[month]),
   }
 }

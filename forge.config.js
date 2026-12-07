@@ -11,7 +11,7 @@ module.exports = {
     executableName: 'met-graph',
     // Package only the electron-vite build output. (Supplying our own rule replaces Forge's
     // default of ignoring /out/.) All runtime code is bundled by Vite, so node_modules is not needed.
-    ignore: (file) => file !== '' && file !== '/package.json' && !file.startsWith('/out')
+    ignore: (file) => file !== '' && file !== '/package.json' && !file.startsWith('/out'),
     // Icon: put build/icon.ico (Windows) / build/icon.icns (macOS) in place and add
     //   icon: './build/icon'
   },
@@ -21,7 +21,7 @@ module.exports = {
     { name: '@electron-forge/maker-squirrel', config: {} },
     { name: '@electron-forge/maker-zip', platforms: ['darwin'] },
     { name: '@electron-forge/maker-deb', config: {} },
-    { name: '@electron-forge/maker-rpm', config: {} }
+    { name: '@electron-forge/maker-rpm', config: {} },
   ],
   plugins: [
     { name: '@electron-forge/plugin-auto-unpack-natives', config: {} },
@@ -33,7 +33,7 @@ module.exports = {
       [FuseV1Options.EnableNodeOptionsEnvironmentVariable]: false,
       [FuseV1Options.EnableNodeCliInspectArguments]: false,
       [FuseV1Options.EnableEmbeddedAsarIntegrityValidation]: true,
-      [FuseV1Options.OnlyLoadAppFromAsar]: true
-    })
-  ]
+      [FuseV1Options.OnlyLoadAppFromAsar]: true,
+    }),
+  ],
 }

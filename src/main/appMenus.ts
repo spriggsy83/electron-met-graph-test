@@ -11,26 +11,25 @@ export function installApplicationMenu(): void {
           accelerator: 'CmdOrCtrl+O',
           click: () => {
             const window = BrowserWindow.getFocusedWindow() ?? BrowserWindow.getAllWindows()[0]
+            // React owns file-loading state, so ask its window to run the same flow as the toolbar.
             window?.webContents.send(IpcChannel.OpenMetFileRequested)
           },
         },
         { type: 'separator' },
         {
           label: process.platform === 'darwin' ? 'Close Window' : 'Exit',
-          accelerator: process.platform === 'darwin'
-            ? 'Cmd+W'
-            : 'Alt+F4',
+          accelerator: process.platform === 'darwin' ? 'Cmd+W' : 'Alt+F4',
           click: () => {
             if (process.platform === 'darwin') {
-              BrowserWindow.getFocusedWindow()?.close();
+              BrowserWindow.getFocusedWindow()?.close()
             } else {
-              app.quit();
+              app.quit()
             }
           },
         },
       ],
     },
-  ]);
+  ])
 
-  Menu.setApplicationMenu(menu);
+  Menu.setApplicationMenu(menu)
 }

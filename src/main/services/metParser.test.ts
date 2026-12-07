@@ -14,7 +14,7 @@ site year day radn maxt mint rain evap
 function syntheticYear(year: number, days: number, maxT: number, minT: number, rain: number) {
   return Array.from(
     { length: days },
-    (_, i) => `TEST ${year} ${i + 1} 20.0 ${maxT} ${minT} ${rain} 5.0`
+    (_, i) => `TEST ${year} ${i + 1} 20.0 ${maxT} ${minT} ${rain} 5.0`,
   ).join('\n')
 }
 
@@ -68,33 +68,33 @@ const VARIANTS = [
     name: 'no site column, with vp and code',
     sep: '  ',
     header: 'year  day radn  maxt   mint  rain  evap    vp   code',
-    units: '()   () (MJ/m^2) (oC)  (oC)  (mm)  (mm) (hPa)     ()'
+    units: '()   () (MJ/m^2) (oC)  (oC)  (mm)  (mm) (hPa)     ()',
   },
   {
     name: 'tab separated, xDate first column',
     sep: '\t',
     header: 'xDate\tyear\tday\train\tmaxt\tmint\tmean\tradn\twind\tvp',
-    units: '()\t()\t()\t(mm)\t(oC)\t(oC)\t(oC)\t(MJ/m2)\t(m/s)\t(mbar)'
+    units: '()\t()\t()\t(mm)\t(oC)\t(oC)\t(oC)\t(MJ/m2)\t(m/s)\t(mbar)',
   },
   {
     name: 'two radn columns, diffuse fraction',
     sep: '   ',
     header:
       'year   day   radnSILO   radn   DiffuseFraction   maxt   mint   rain   evap   vp   code',
-    units: '()   ()   (MJ/m^2)   (MJ/m^2)   ()   (oC)   (oC)   (mm)   (mm)   (hPa)   ()'
+    units: '()   ()   (MJ/m^2)   (MJ/m^2)   ()   (oC)   (oC)   (mm)   (mm)   (hPa)   ()',
   },
   {
     name: 'minimal, site first, mislabelled units',
     sep: '    ',
     header: 'site        year    day     radn    maxt    mint    rain',
-    units: '()           ()      ()      ()     (MJ)    (oC)    (oC)'
+    units: '()           ()      ()      ()     (MJ)    (oC)    (oC)',
   },
   {
     name: 'tab separated, #Date first column',
     sep: '\t',
     header: '#Date\tyear\tday\train\tmaxt\tmint\tmean\tradn\twind\tvp',
-    units: '()\t()\t()\t(mm)\t(oC)\t(oC)\t(oC)\t(MJ/m2/d)\t(m/s)\t(mbar)'
-  }
+    units: '()\t()\t()\t(mm)\t(oC)\t(oC)\t(oC)\t(MJ/m2/d)\t(m/s)\t(mbar)',
+  },
 ]
 
 /** Builds one data row matching `header`; maxt/mint/rain get known values, other columns junk. */
@@ -104,7 +104,7 @@ function variantRow(header: string, sep: string, year: number, day: number): str
     site: 'TEST',
     xdate: '1/01/2001',
     '#date': '1/01/2001',
-    code: '200000'
+    code: '200000',
   }
   return header
     .trim()

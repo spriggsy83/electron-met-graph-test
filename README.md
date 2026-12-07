@@ -13,31 +13,43 @@ npm run dev      # hot-reloading dev app
 
 Then choose **Open .met file** and pick `sample-data/AU_Goondiwindi.met`.
 
-| Script                 | Purpose                                                     |
-| -----------------------| ----------------------------------------------------------- |
-| `npm run dev`          | Run with hot reload                                         |
-| `npm run build`        | Typecheck, then build to `out/`                             |
-| `npm run package`      | Build an unpacked app folder in `dist/` (fast, for testing) |
-| `npm run dist:win`     | Build the Windows installer in `dist/`                      |
-| `npm start`            | Run the production build (run `build` first)                |
-| `npm test`             | Unit tests (Vitest)                                         |
-| `npm run typecheck`    | TypeScript checks for both main and renderer                |
-| `npm run lint`         | ESLint                                                      |
-| `npm run format`       | Prettier                                                    |
+| Script              | Purpose                                                     |
+| ------------------- | ----------------------------------------------------------- |
+| `npm run dev`       | Run with hot reload                                         |
+| `npm run build`     | Typecheck, then build to `out/`                             |
+| `npm run package`   | Build an unpacked app folder in `dist/` (fast, for testing) |
+| `npm run make`      | Build the Windows installer in `dist/`                      |
+| `npm start`         | Run the production build (run `build` first)                |
+| `npm test`          | Unit tests (Vitest)                                         |
+| `npm run typecheck` | TypeScript checks for both main and renderer                |
+| `npm run lint`      | ESLint                                                      |
+| `npm run format`    | Prettier                                                    |
+| `npm run check`     | All tests and checks                                        |
 
 ## Project layout
 
 ```
 src/
-  shared/      Types and IPC contract used by every process (no runtime dependencies)
-  main/        Main process: app lifecycle, windows, IPC handlers
-    ipc/         One module per feature area, registered in ipc/index.ts
-    services/    Pure logic with no Electron imports (easy to unit test)
-  preload/     The only bridge between main and renderer; exposes window.api
-  renderer/    React app (sandboxed web page, no Node access)
+  shared/      Types and IPC contract used across processes (no runtime dependencies)
+  main/        App lifecycle, native menus and dialogs, IPC handlers
+    ipc/         OS-facing handlers, registered in ipc/index.ts
+    services/    Business logic without Electron dependencies
+  preload/     Narrow, typed bridge from Electron to the renderer
+  renderer/    Sandboxed React UI; calls OS-facing features through window.api
     src/components, hooks, lib, assets
 sample-data/   Example input files
 ```
+
+## How opening a file works
+
+The toolbar button and **File → Open .met file…** both call the same `open` function in
+`useMetFile`. The application menu sends a one-way IPC notification to the renderer; the preload
+bridge exposes that notification as a callback subscription without exposing Electron's
+`ipcRenderer`. The hook then invokes the file-opening API, and the main process shows the native
+dialog, reads the selected file, and calls the parser. The result returns through IPC and updates
+the renderer's loading, error, or chart state.
+
+This keeps UI state in React while OS access and file parsing remain in the main process.
 
 ## Adding a feature that needs the OS (the recipe)
 
@@ -74,6 +86,9 @@ capitalisation. The header is the first non-`!` line naming both `year` and `day
 `site`, `xDate` or `#Date` column (or none) all work, as do tab- or space-separated files. Non-numeric
 rows (the units line, blanks) are skipped. Extra columns are ignored. See the variants in
 `src/main/services/metParser.test.ts`.
+
+Rainfall is summed by month for each year and then averaged across the years in the file.
+Temperatures are averaged across the valid daily observations in each month.
 
 ## Not set up yet
 

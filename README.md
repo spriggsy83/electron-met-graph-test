@@ -5,6 +5,8 @@ long-term monthly rainfall and temperature.
 
 ## Getting started
 
+Installation requires [Node.js and NPM](https://nodejs.org/en/download). Then...  
+
 ```bash
 npm install
 node node_modules/electron/install.js
